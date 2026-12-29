@@ -1,0 +1,15 @@
+  {
+    "provider": {
+      "colibri": {
+        "npm": "@ai-sdk/openai-compatible",
+        "name": "colibri (ai-box)",
+        "options": {
+          "baseURL": "http://colibri.hawsen.nz/v1",
+          "apiKey": "50b4d97e853856826d45e01781d5366129fef2cbcf49d1c771fd2cd5d522672e"
+        },
+        "models": {
+          "qwen3-coder-30b": {}
+        }
+      }
+    }
+  }
