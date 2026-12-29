@@ -225,7 +225,12 @@ impl HttpRangeFetcher {
     pub fn new(timeout: Duration) -> Result<Self, FetchError> {
         // reqwest is built without a bundled crypto provider; use `ring`, as the database driver
         // does. Installing twice is harmless.
-        let _already_installed = rustls::crypto::ring::default_provider().install_default();
+        #[allow(
+            deprecated,
+            reason = "rustls deprecates `ring` for lacking post-quantum key exchange; it stays until the provider is changed deliberately"
+        )]
+        let ring = rustls::crypto::ring::default_provider();
+        let _already_installed = ring.install_default();
         let client = reqwest::Client::builder()
             .timeout(timeout)
             .user_agent("tandem-breach-check")
