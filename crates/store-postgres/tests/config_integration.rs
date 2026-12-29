@@ -1,4 +1,4 @@
-//! U2 configuration storage against a real PostgreSQL 18: repositories, the unique active run, the
+//! U2 configuration storage against a real PostgreSQL 19: repositories, the unique active run, the
 //! advisory lock between workers, grants, vault round trips and the whole test flow through two
 //! workers. They need Docker.
 

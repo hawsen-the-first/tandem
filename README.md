@@ -40,7 +40,7 @@ The development shell pins every tool; Docker (or Podman with Compose v2) provid
 ```sh
 nix develop            # or install the pinned tools yourself
 just dev-init          # generates random dev secrets (git-ignored); never reuse them elsewhere
-just dev-up            # PostgreSQL 18 with TLS; creates certificates on first start
+just dev-up            # PostgreSQL 19 with TLS; creates certificates on first start
 just migrate           # applies migrations under the migration role
 just api               # in separate terminals: just worker, just web
 ```

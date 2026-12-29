@@ -25,7 +25,7 @@
               sqlx-cli
               just
               nodejs_22
-              postgresql_18 # psql and pg_isready for local checks
+              postgresql_19 # psql and pg_isready for local checks
               git
             ])
             ++ pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux [ pkgs.playwright-driver.browsers ];

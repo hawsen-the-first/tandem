@@ -4,7 +4,7 @@ Infrastructure created in one unit and reused by later units. Created in U1 unle
 
 | Element | Created in | Reused by | Owner of changes |
 |---|---|---|---|
-| Dev Compose file (`dev/compose.yaml`): PostgreSQL 18 with TLS, certificate generator | U1 | Every unit; U8 builds the reference Compose from it | Repository maintainers; changes need review (CODEOWNERS) |
+| Dev Compose file (`dev/compose.yaml`): PostgreSQL 19 with TLS, certificate generator | U1 | Every unit; U8 builds the reference Compose from it | Repository maintainers; changes need review (CODEOWNERS) |
 | Dev secrets generator (`just dev-init`) and the git-ignored `dev/.env`, `dev/secrets/` | U1 | Every unit; CI end-to-end job | Same |
 | `justfile` developer commands | U1 | Every unit adds recipes where needed | Same |
 | Toolchain pins (`rust-toolchain.toml`, Node version file) and Nix flake with lock file | U1 | Every unit | Same; updated by Dependabot and deliberate pull requests |

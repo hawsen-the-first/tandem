@@ -1,4 +1,4 @@
-//! Shared harness: one throw-away PostgreSQL 18 container per test binary, TLS required, the same
+//! Shared harness: one throw-away PostgreSQL 19 container per test binary, TLS required, the same
 //! two roles as the dev environment, migrations applied once to a template database, and a fresh
 //! database cloned from it for every test.
 
@@ -15,7 +15,7 @@ use tandem_store_postgres::{PgStore, PoolConfig, connect_pool, migrate_up};
 use tempfile::TempDir;
 use tokio::sync::{Mutex, OnceCell};
 
-const IMAGE_TAG: &str = "18.6";
+const IMAGE_TAG: &str = "19.0";
 const TEMPLATE: &str = "tandem_template";
 
 /// Plain data about the running cluster (no pools: those belong to each test's runtime).

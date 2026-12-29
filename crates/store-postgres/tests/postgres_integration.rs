@@ -1,4 +1,4 @@
-//! Integration tests against a real PostgreSQL 18 with TLS. They need Docker.
+//! Integration tests against a real PostgreSQL 19 with TLS. They need Docker.
 
 #![allow(clippy::unwrap_used, clippy::expect_used)]
 

@@ -10,7 +10,7 @@ How to build, run, test and extend Tandem. The README has the short version; thi
 | `worker` | Outbox relay, job runner, cleanup, health and metrics endpoint | `apps/worker` |
 | `tandem` CLI | `migrate`, `vault rekey`, `admin issue-reset`, `audit prune` | `apps/cli` |
 | `web` | Vite, React 19, React Router, TanStack Query, CSS Modules. No UI kit | `web/` |
-| PostgreSQL 18 | Required TLS, two roles (`tandem_migrate`, `tandem_app`) | `dev/compose.yaml` |
+| PostgreSQL 19 | Required TLS, two roles (`tandem_migrate`, `tandem_app`) | `dev/compose.yaml` |
 
 Crates (`crates/`): `core` (domain, no I/O), `ports` (traits), `app` (services), `store-postgres`, `vault`,
 `credentials` (Argon2id, breach filter, TOTP), `providers` (model adapters), `config`, `telemetry`, `bootstrap`
@@ -87,8 +87,10 @@ description matches the routes.
 - Rust unit tests live in `tests.rs` files or `tests/` directories; so do tests with password- or key-like
   literals. CodeQL ignores those paths (`.github/codeql/codeql-config.yml`) because it reports test passwords as
   hard-coded credentials, while production code stays fully scanned.
-- Database tests start a throw-away PostgreSQL 18 with TLS through the `docker` CLI, migrate a template once and
+- Database tests start a throw-away PostgreSQL 19 with TLS through the `docker` CLI, migrate a template once and
   clone one database per test. The container is removed when the test process ends.
+- A development database created under PostgreSQL 18 does not start under 19. Run `just dev-reset`, which
+  deletes the development data, then `just dev-up`; dump anything worth keeping before upgrading.
 - Web component tests: Vitest, Testing Library and `vitest-axe`. `src/test/mockApi.ts` replaces `fetch`;
   `src/test/render.tsx` renders the real route table. Every page has an accessibility check and a keyboard test.
 - `data-testid` names are kebab-case: `<page>-<part>`, for example `sign-in-submit`.
