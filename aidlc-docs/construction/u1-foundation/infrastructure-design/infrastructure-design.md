@@ -6,7 +6,7 @@ Maps the U1 logical components (`nfr-design/logical-components.md`) to the infra
 
 | Element | Where it runs | Purpose | Satisfies |
 |---|---|---|---|
-| PostgreSQL 18 container | Developer machine (Compose) and CI | Single database with TLS and two roles | SE-1, SE-7, SC-3 |
+| PostgreSQL 19 container | Developer machine (Compose) and CI | Single database with TLS and two roles | SE-1, SE-7, SC-3 |
 | Certificate generator (one-shot) | Developer machine (Compose) | Creates a private CA and server certificate for the database | SE-1 |
 | Dev secrets generator | Developer machine (`just dev-init`) | Creates random database passwords, vault master key and metrics token | SE-2, SE-13, SECURITY-09 |
 | Native `api`, `worker`, Vite dev server | Developer machine | Run the apps with fast rebuilds | Assumption I3 |
@@ -18,7 +18,7 @@ Maps the U1 logical components (`nfr-design/logical-components.md`) to the infra
 
 ## 2. PostgreSQL (dev and CI)
 
-- **Image**: official PostgreSQL 18 image pinned to an exact version tag (to be fixed at Code Generation; by digest in U8). Runs as the image's non-root `postgres` user.
+- **Image**: official PostgreSQL 19 image pinned to an exact version tag (to be fixed at Code Generation; by digest in U8). Runs as the image's non-root `postgres` user.
 - **Settings**: `ssl=on` with certificate and key from the shared certificate volume; `ssl_min_protocol_version=TLSv1.2`; `password_encryption=scram-sha-256`; access rules accept only `hostssl` connections with `scram-sha-256`.
 - **Roles** (created on first start by an init script using the generated passwords):
   - `tandem_migrate`: owns the schema; used only by `tandem migrate`.
@@ -76,7 +76,7 @@ One workflow, `ci.yml`, on pull requests and pushes to `main`. All third-party A
 
 | Job | Steps |
 |---|---|
-| `rust` | Format check, `clippy` (deny warnings), unit and integration tests (throw-away PostgreSQL 18 containers started by the tests, including migrations up and down), `cargo audit`, `cargo deny` (advisories, licences GPL-3.0 compatible, sources), unused-dependency check |
+| `rust` | Format check, `clippy` (deny warnings), unit and integration tests (throw-away PostgreSQL 19 containers started by the tests, including migrations up and down), `cargo audit`, `cargo deny` (advisories, licences GPL-3.0 compatible, sources), unused-dependency check |
 | `web` | `npm ci`, TypeScript check, ESLint, Prettier check, Vitest, `npm audit` |
 | `contract` | Regenerate OpenAPI and the TypeScript client and fail if the committed files differ |
 | `e2e` | Start PostgreSQL with TLS through the dev compose file, run migrations, start `api` and `worker`, run Playwright (Chromium and Firefox) with axe accessibility checks and the walking-skeleton test; upload traces on failure |

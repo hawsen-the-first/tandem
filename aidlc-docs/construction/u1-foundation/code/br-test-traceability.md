@@ -4,7 +4,7 @@ Every business rule BR-1 to BR-13 (`functional-design/business-rules.md`) and th
 Rust test names carry the rule ID (`br_4_3_...`); a name with two IDs covers both. Rows without a named test list the
 covering tests directly.
 
-Test layers: **unit** (core, app over in-memory fakes), **postgres** (real PostgreSQL 18 over TLS),
+Test layers: **unit** (core, app over in-memory fakes), **postgres** (real PostgreSQL 19 over TLS),
 **api** (real router and pipeline), **web** (Vitest and Testing Library with axe), **e2e** (Playwright, Chromium and Firefox).
 
 | Rule | Tests |

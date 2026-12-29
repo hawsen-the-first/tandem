@@ -11,7 +11,7 @@ flowchart LR
     Api["api process 127.0.0.1:8080"]
     Worker["worker process"]
     subgraph Compose["Dev Compose network - tandem_dev"]
-        Db[("PostgreSQL 18 - TLS - 127.0.0.1:5432")]
+        Db[("PostgreSQL 19 - TLS - 127.0.0.1:5432")]
         Cert["Certificate generator - one-shot"]
     end
     Certs[("dev/secrets/certs - bind mount")]

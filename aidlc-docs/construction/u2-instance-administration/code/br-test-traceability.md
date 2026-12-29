@@ -9,7 +9,7 @@ This extends the U1 table (`../../u1-foundation/code/br-test-traceability.md`), 
 
 Test layers:
 - **unit**: core and the app over in-memory fakes, plus the adapters against loopback mock servers
-- **postgres**: real PostgreSQL 18 over TLS
+- **postgres**: real PostgreSQL 19 over TLS
 - **api**: the real router and pipeline
 - **web**: Vitest and Testing Library, with axe
 - **e2e**: Playwright in Chromium and Firefox, against the real stack and `e2e/mocks/server.mjs`
