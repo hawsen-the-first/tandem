@@ -4,7 +4,7 @@
 - **Project Name**: Tandem
 - **Project Type**: Greenfield
 - **Start Date**: 2026-09-28T03:32:30Z
-- **Current Stage**: CONSTRUCTION - U3 Collaboration core, Code Generation Part 1 (planning) in progress. Functional Design (#23), NFR Requirements (#24) and NFR Design approved; Infrastructure Design skipped, as in U2
+- **Current Stage**: CONSTRUCTION - U3 Collaboration core, Code Generation Part 1 plan written, awaiting approval (construction/plans/u3-collaboration-core-code-generation-plan.md). Functional Design (#23), NFR Requirements (#24) and NFR Design (#25) approved; Infrastructure Design skipped, as in U2
 - **AI-DLC Rules Version**: v1.0.1 (awslabs/aidlc-workflows @ e40f6a93a59d1a22be78314ff32585fdd6b60936)
 
 ## Workspace State
